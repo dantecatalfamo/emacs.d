@@ -157,7 +157,10 @@ func main () {
          ("C-c o" . #'consult-line))
   :config
   (add-to-list 'consult-buffer-filter "\\`\\*helpful.*\\*\\'" )
-  (consult-customize consult-buffer :preview-key nil))
+  (consult-customize consult-buffer :preview-key nil)
+  ; Make consult-grep work with OpenBSD grep
+  (when (and (eq system-type 'berkeley-unix) (string-match-p "openbsd" system-configuration))
+    (setq consult-grep-args '("grep" "--null --line-buffered -i -n -I -R"))))
 
 
 (use-package consult-gh
