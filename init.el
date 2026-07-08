@@ -359,7 +359,7 @@ func main () {
 
 
 (use-package ghostel
-  :bind (("C-x m" . ghostel)
+  :bind (("C-x m" . my-maybe-ghostel)
          :map ghostel-semi-char-mode-map
          ; ("C-s"  . consult-line)
          ("C-k"  . my/ghostel-send-C-k-and-kill)
@@ -373,6 +373,14 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
     (interactive)
     (kill-ring-save (point) (line-end-position))
     (ghostel-send-key "k" "ctrl"))
+
+  (defun my-maybe-ghostel ()
+    "Start ghostel if we're on linux/macos.
+No procompiled binaries for BSDs so fallback to eat for simlicity"
+    (interactive)
+    (if (eq system-type 'berkeley-unix)
+        (eat)
+      (ghostel)))
 
   (add-to-list 'project-switch-commands '(ghostel-project "Ghostel") t)
   (add-to-list 'project-switch-commands '(ghostel-project-list-buffers "Ghostel buffers") t)
