@@ -458,6 +458,11 @@ No procompiled binaries for BSDs so fallback to eat for simlicity"
          ("C-x )" . kmacro-end-or-call-macro)))
 
 
+(use-package latex-preview-pane
+  :ensure t
+  :commands latex-preview-pane-mode)
+
+
 (use-package lsp-mode
   :hook ((lsp-mode . lsp-enable-which-key-integration)
          ; (c-mode . my-lsp-conditionally-defer)
