@@ -142,13 +142,6 @@ func main () {
   (add-hook 'eshell-mode-hook (lambda () (setq-local corfu-auto nil))))
 
 
-(use-package corfu-terminal
-  :after corfu
-  :config
-  (unless (display-graphic-p)
-    (corfu-terminal-mode +1)))
-
-
 (use-package consult
   :bind (("C-x b" . #'consult-buffer)
 	     ("M-y" . #'consult-yank-from-kill-ring)
